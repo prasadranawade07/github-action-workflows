@@ -1,15 +1,19 @@
-name: prasad needs block added
+name: exlearn needs bloack added
 on:
-  workflow_dispatch:
-jobs:
+    workflow_dispatch:
+    push:
+     branches:
+       - main
+jobs: 
   tf-init:
     runs-on: ubuntu-latest
     steps:
       - run: echo "terraform init in progress"
 
   tf-validate:
-    runs-on: ubuntu-latest
-    needs: tf-init
+    runs-on: ubuntu-24.04
+    needs: 
+      - tf-init
     steps:
       - run: echo "terraform validate in sucess after tf-int job"
 
